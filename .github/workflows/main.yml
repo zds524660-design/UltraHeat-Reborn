@@ -28,14 +28,25 @@ jobs:
 
       - name: Extract mod archive
         run: |
-          unzip -q UltraHeat-1.12.2-cloud-build(1).zip -d source
+          mkdir -p source
+          unzip -q "UltraHeat-1.12.2-fixed-source(1).zip" -d source
+
+      - name: Find mod project
+        run: |
+          BUILD_FILE=$(find source -name build.gradle -print -quit)
+          if [ -z "$BUILD_FILE" ]; then
+            echo "ERROR: build.gradle not found"
+            exit 1
+          fi
+          echo "MOD_DIR=$(dirname "$BUILD_FILE")" >> "$GITHUB_ENV"
 
       - name: Build mod
-        working-directory: source/UltraHeat-1.12.2
         run: gradle --no-daemon clean build
+        working-directory: source
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: UltraHeat-Reborn-JAR
-          path: source/UltraHeat-1.12.2/build/libs/*.jar
+          path: source/**/build/libs/*.jar
+          if-no-files-found: error
