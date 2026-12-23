@@ -28,7 +28,7 @@ jobs:
 
       - name: Extract mod archive
         run: |
-          unzip -q UltraHeat-1.12.2-cloud-build.zip -d source
+          unzip -q UltraHeat-1.12.2-cloud-build(1).zip -d source
 
       - name: Build mod
         working-directory: source/UltraHeat-1.12.2
