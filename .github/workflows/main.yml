@@ -42,7 +42,7 @@ jobs:
 
       - name: Build mod
         run: gradle --no-daemon clean build
-        working-directory: source
+        working-directory: ${{ env.MOD_DIR }}
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
